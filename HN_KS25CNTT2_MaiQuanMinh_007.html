@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>test</title>
+</head>
+<body>
+    <script>
+        let studentsId = [
+            {id: "001", name: "Nguyễn Văn A", mathScore: 10, literatureScore: 7, englishScore: 7, averageScore: 8},
+            {id: "002", name: "Trần Thị B", mathScore: 7, literatureScore: 5, englishScore: 9, averageScore: 7},
+            {id: "003", name: "Mai Công C", mathScore: 8, literatureScore: 6, englishScore: 10, averageScore: 8},
+            {id: "004", name: "Lê Thị D", mathScore: 9, literatureScore: 9, englishScore: 9, averageScore: 9},
+            {id: "005", name: "Phạm Văn E", mathScore: 6, literatureScore: 8, englishScore: 4, averageScore: 6}
+        ];
+        let choice = Number(prompt(`---QUẢN LÝ SINH VIÊN---\n1. Thêm sinh viên\n2. Xóa sinh viên\n3. Hiển thị danh sách sinh viên\n4. Cập nhật thông tin sinh viên\n5. Tìm sinh viên\n6. Phân loại sinh viên\n7. Tính điểm trung bình của cả lớp\n8. Sắp xếp sinh viên theo điểm trung bình\n9. Tìm kiếm sinh viên theo khoảng điểm\n0. Thoát chương trình\n\nMời bạn nhập lựa chọn (0-9):`));
+        switch(choice) {
+            case 1:
+                let newId = prompt(`Nhập mã sinh viên mới:`);
+                    let exists = studentsId.some(s => s.id === newId);
+                    
+                    if (exists) {
+                        console.log(`ID đã tồn tại, vui lòng nhập ID khác.`);
+                        break;
+                    }
+
+                    let newName = prompt(`Nhập tên sinh viên mới:`);
+
+                    if (!newName || newName.trim() === "") {
+                        console.log(`Tên sinh viên không được để trống.`);
+                        break;
+                    }
+
+                    let newMathScore = Number(prompt(`Nhập điểm Toán mới:`));
+                    let newLiteratureScore = Number(prompt(`Nhập điểm Văn mới:`));
+                    let newEnglishScore = Number(prompt(`Nhập điểm Tiếng Anh mới:`));
+
+                    if (isNaN(newMathScore) || newMathScore < 0 || newMathScore > 10 || isNaN(newLiteratureScore) || newLiteratureScore < 0 || newLiteratureScore > 10 || isNaN(newEnglishScore) || newEnglishScore < 0 || newEnglishScore > 10) {
+                        console.log(`Điểm các môn phải là số từ 0 đến 10.`);
+                        break;
+                    }
+
+                    let newAverage = Number(((newMathScore + newLiteratureScore + newEnglishScore) / 3).toFixed(2));
+                    
+                    studentsId.push({
+                        id: newId, 
+                        name: newName.trim(), 
+                        mathScore: newMathScore, 
+                        literatureScore: newLiteratureScore, 
+                        englishScore: newEnglishScore, 
+                        averageScore: newAverage
+                    });
+                    console.log(`Đã thêm sinh viên: ${newName}`);
+                    break;
+
+            case 2:
+                let found = prompt(`Nhập mã sinh viên muốn xóa:`)
+                let index = studentsId.findIndex(s => s.id === found);
+                    
+                    if (index === -1) {
+                        console.log(`Mã sinh viên không tồn tại`);
+                } else {
+                    let confirmDelete = confirm(`Bạn có chắc chắn muốn xóa sinh viên này không?`)
+                    if (confirmDelete) {
+                            studentsId.splice(index, 1);
+                            console.log(`Xóa sinh viên thành công.`);
+                    }
+                }
+                break;
+
+            case 3:
+                console.log(`Danh sách sinh viên:`);
+                    studentsId.forEach(s => {
+                        console.log(`ID: ${s.id} | Tên: ${s.name} | Điểm Toán: ${s.mathScore} |  Điểm Văn: ${s.literatureScore} | Điểm Anh: ${s.englishScore} | Điểm trung bình: ${s.averageScore}`);
+                    })
+                break;
+
+            case 4:
+                let updateId = prompt(`Nhập mã sinh viên cần cập nhật:`);
+                    let student = studentsId.find(s => s.id === updateId);
+                    
+                    if (!student) {
+                        console.log(`Mã sinh viên không tồn tại!`);
+                        break;
+                    } else {
+
+                    }
+                break;
+
+            case 5:
+                let keyword = prompt(`Nhập mã hoặc tên sinh viên cần tìm:`).toLowerCase();
+                    let result = studentsId.filter(s => s.id.toLowerCase() === keyword || s.name.toLowerCase().includes(keyword));
+                    
+                    if (result.length > 0) {
+                        console.log(`Kết quả tìm kiếm:`);
+                        result.forEach(s => console.log(`ID: ${s.id} | Tên: ${s.name} | Điểm trung bình: ${s.averageScore}`));
+                    } else {
+                        console.log(`Không tìm thấy sinh viên.`);
+                    }
+                    break;
+            case 6:
+            case 7:
+                    if (studentsId.length === 0) {
+                        console.log("Danh sách trống.");
+                    } else {
+                        let total = studentsId.reduce((sum, s) => sum + s.averageScore, 0);
+                        let classAvg = Number((total / studentsId.length).toFixed(2));
+                        console.log(`Điểm trung bình của cả lớp là: ${classAvg}`);
+                    }
+                    break;
+            default:
+                console.log(`Lựa chọn không hợp lệ. Vui lòng chọn lại 1 số từ 0 đến 9.`);
+        }
+    </script>
+</body>
+</html>
